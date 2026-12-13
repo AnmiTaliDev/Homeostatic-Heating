@@ -178,12 +178,12 @@ def boiler_top():
     cv = Canvas()
 
     plate(cv, IRON[3], IRON[4], IRON[1], 31)
-    cv.disc(8, 8, 5.5, COPPER[1])
-    cv.disc(8, 8, 4.6, COPPER[3])
-    cv.disc(7.5, 7.5, 3.0, COPPER[4])
-    cv.ring(8, 8, 2.0, 2.6, COPPER[2])
-    cv.disc(8, 8, 1.6, IRON[1])
-    cv.set(7, 7, IRON[3])
+    cv.rect(4, 4, 11, 11, IRON[1])
+    cv.rect(5, 5, 10, 10, IRON[3])
+    cv.rect(5, 5, 10, 5, IRON[5])
+    cv.rect(5, 10, 10, 10, IRON[2])
+    cv.rect(7, 7, 8, 8, BRASS[3])
+    cv.set(7, 7, BRASS[4])
 
     for x, y in ((2, 2), (12, 2), (2, 12), (12, 12)):
         cv.rivet(x, y, IRON[5], IRON[1])
@@ -297,9 +297,12 @@ def radiator_side():
     cv = Canvas()
 
     plate(cv, IRON[3], IRON[4], IRON[1], 71)
-    cv.disc(8, 8, 3.2, IRON[1])
-    cv.disc(8, 8, 2.4, BRASS[2])
-    cv.disc(8, 8, 1.5, IRON[0])
+    cv.rect(2, 2, 13, 13, IRON[2])
+    cv.rect(3, 3, 12, 12, IRON[3])
+    cv.rect(3, 3, 12, 3, IRON[5])
+    cv.rect(3, 12, 12, 12, IRON[1])
+    for x, y in ((3, 3), (11, 3), (3, 11), (11, 11)):
+        cv.rivet(x, y, IRON[5], IRON[1])
     cv.save("block/radiator_side.png")
 
 
