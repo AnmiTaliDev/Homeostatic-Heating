@@ -33,7 +33,7 @@ import dev.anmitali.homeostatic_heating.pipe.PipeStores;
 public class PortRenderer<T extends BlockEntity> implements BlockEntityRenderer<T> {
 
     private static final ResourceLocation TEXTURE = HeatingMod.id("textures/block/pipe_port.png");
-    private static final float HALF = 0.25F;
+    private static final float HALF = (float) PipeGeometry.RING_HALF;
     private static final float LIFT = 0.002F;
 
     public PortRenderer(BlockEntityRendererProvider.Context context) {
