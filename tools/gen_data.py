@@ -247,6 +247,41 @@ def lang():
     }
 
     write(os.path.join(ASSETS, "lang", "en_us.json"), entries)
+    russian = {
+        "itemGroup.%s" % MOD: "Homeostatic: Heating",
+        "block.%s.boiler" % MOD: "Котёл",
+        "block.%s.expansion_tank" % MOD: "Расширительный бак",
+        "block.%s.radiator" % MOD: "Радиатор",
+        "block.%s.thermostat" % MOD: "Термостат",
+        "item.%s.pipe" % MOD: "Медная труба",
+        "item.%s.pipe_sleeve" % MOD: "Проходная гильза",
+        "item.%s.screwdriver" % MOD: "Отвёртка",
+        "tooltip.%s.pipe" % MOD: "Ставится на стену, пол или потолок. Трубы соединяются автоматически.",
+        "tooltip.%s.sleeve" % MOD: "Ставится внутрь блока стены, чтобы труба могла пройти сквозь неё.",
+        "tooltip.%s.screwdriver" % MOD: "В руке показывает трубы линиями. Использовать на трубе, чтобы закрепить или открепить её. Открепленную трубу снимают киркой.",
+        "container.%s.boiler" % MOD: "Котёл",
+        "container.%s.thermostat" % MOD: "Термостат",
+        "message.%s.pipe_fastened" % MOD: "Труба закреплена",
+        "message.%s.pipe_unfastened" % MOD: "Труба откреплена",
+        "message.%s.pipe_needs_pickaxe" % MOD: "Чтобы снять трубу, нужна кирка",
+        "message.%s.pipe_still_fastened" % MOD: "Сначала открепите трубу отвёрткой",
+        "message.%s.tank_level" % MOD: "Вода: %s / %s мБ",
+        "gui.%s.water" % MOD: "Вода: %s / %s мБ",
+        "gui.%s.radiators" % MOD: "Радиаторы: %s/%s",
+        "gui.%s.status.idle" % MOD: "Простой",
+        "gui.%s.status.no_tank" % MOD: "Нет расширительного бака",
+        "gui.%s.status.no_water" % MOD: "Нет воды",
+        "gui.%s.status.no_fuel" % MOD: "Нет топлива",
+        "gui.%s.status.heating" % MOD: "Нагрев",
+        "gui.%s.status.no_radiators" % MOD: "Нет радиаторов",
+        "gui.%s.temperature" % MOD: "Сейчас: %s °C / %s °F",
+        "gui.%s.no_reading" % MOD: "Сейчас: --",
+        "gui.%s.setpoint" % MOD: "Цель: %s °C / %s °F",
+        "gui.%s.output" % MOD: "Мощность: %s%%",
+        "gui.%s.thermostat_radiators" % MOD: "Радиаторов в зоне: %s (%s м)",
+    }
+
+    write(os.path.join(ASSETS, "lang", "ru_ru.json"), russian)
 
 
 def ingredient(name):
