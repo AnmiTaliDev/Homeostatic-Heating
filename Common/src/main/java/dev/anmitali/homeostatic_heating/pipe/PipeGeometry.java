@@ -139,7 +139,7 @@ public final class PipeGeometry {
         return parts;
     }
 
-    public static double machineGap(Level level, BlockPos machine, Direction d) {
+    private static double machineGap(Level level, BlockPos machine, Direction d) {
         AABB bounds = Cells.state(level, machine).getShape(level, machine).bounds();
         Axis axis = d.getAxis();
         double min = axis == Axis.X ? bounds.minX : axis == Axis.Y ? bounds.minY : bounds.minZ;
