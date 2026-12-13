@@ -8,7 +8,7 @@ Central heating addon for Homeostatic.
 - Forge 47.4.8 or newer, or Fabric Loader 0.15 or newer with Fabric API
 - Homeostatic (optional at load time, required for radiators and boilers to affect body temperature)
 - JDK 17 to build
-- Python 3 with Pillow to regenerate textures and data files
+- Python 3 to regenerate data files
 
 ## Build
 
@@ -18,10 +18,9 @@ Central heating addon for Homeostatic.
 
 The jars are written to `Forge/build/libs` and `Fabric/build/libs`.
 
-Textures, models, recipes and language files are generated:
+Models, recipes, loot tables and language files are generated:
 
 ```
-python3 tools/gen_textures.py
 python3 tools/gen_data.py
 ```
 
