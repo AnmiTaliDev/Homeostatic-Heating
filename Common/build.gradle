@@ -1,0 +1,26 @@
+plugins {
+    id 'java'
+    id 'idea'
+    id 'org.spongepowered.gradle.vanilla'
+}
+
+archivesBaseName = "${mod_id}-common"
+
+minecraft {
+    version(minecraft_version)
+}
+
+dependencies {
+    implementation group: 'com.google.code.findbugs', name: 'jsr305', version: '3.0.1'
+}
+
+def replaceProperties = [
+    'mod_display_name': mod_display_name,
+    'pack_format': pack_format
+]
+
+processResources {
+    filesMatching('pack.mcmeta') {
+        expand replaceProperties
+    }
+}
