@@ -1,6 +1,6 @@
 # Homeostatic: Heating
 
-Hydronic central heating addon for the Homeostatic Minecraft mod. Adds a boiler, an expansion tank, pipes, radiators and a thermostat.
+Central heating addon for Homeostatic.
 
 ## Dependencies
 
