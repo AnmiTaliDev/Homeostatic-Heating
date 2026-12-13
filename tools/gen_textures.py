@@ -524,39 +524,105 @@ def gui_thermostat():
 
 
 def icon():
+    import math
+
     cv = Canvas(128, 128)
+    corner = 16.0
 
     for y in range(128):
         for x in range(128):
-            cv.set(x, y, mix(c("#2b2e33"), c("#4a4e55"), y / 127.0))
+            dx = max(corner - x - 0.5, x + 0.5 - (127 - corner), 0.0)
+            dy = max(corner - y - 0.5, y + 0.5 - (127 - corner), 0.0)
 
-    cv.rect(0, 0, 127, 2, IRON[5])
-    cv.rect(0, 125, 127, 127, IRON[0])
-    cv.rect(0, 0, 2, 127, IRON[4])
-    cv.rect(125, 0, 127, 127, IRON[0])
+            if dx * dx + dy * dy > corner * corner:
+                continue
 
-    cv.rect(18, 22, 110, 106, PAINT[3])
+            base = mix(c("#1b2230"), c("#2c3a4d"), y / 127.0)
+            glow = max(0.0, 1.0 - math.hypot(x - 64, (y - 104) * 1.4) / 78.0)
 
-    for i in range(7):
-        x = 24 + i * 12
+            cv.set(x, y, mix(base, c("#d9631a"), glow * 0.55))
 
-        cv.rect(x, 30, x + 8, 98, PAINT[4])
-        cv.rect(x, 30, x + 1, 98, PAINT[5])
-        cv.rect(x + 7, 30, x + 8, 98, PAINT[1])
+    def cylinder(x0, y0, x1, y1, light, dark, vertical=True):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                t = (y - y0) / max(1, y1 - y0) if vertical else (x - x0) / max(1, x1 - x0)
+                f = math.sin(math.pi * min(1.0, max(0.0, t * 0.9 + 0.05)))
+                cv.set(x, y, mix(dark, light, f ** 1.3))
 
-    cv.rect(18, 22, 110, 29, PAINT[1])
-    cv.rect(18, 99, 110, 106, PAINT[0])
-    cv.rect(10, 56, 18, 72, BRASS[2])
-    cv.rect(110, 56, 118, 72, BRASS[2])
-    cv.rect(10, 56, 18, 58, BRASS[4])
-    cv.rect(110, 56, 118, 58, BRASS[4])
+    cylinder(8, 54, 24, 66, COPPER[4], COPPER[0])
+    cylinder(8, 20, 20, 62, COPPER[4], COPPER[0], vertical=False)
+    cylinder(104, 54, 120, 66, COPPER[4], COPPER[0])
+    cylinder(108, 20, 120, 62, COPPER[4], COPPER[0], vertical=False)
 
-    for i in range(7):
-        x = 28 + i * 12
+    for y in (28, 44):
+        cv.rect(6, y, 22, y + 3, BRASS[3])
+        cv.rect(6, y, 22, y, BRASS[4])
+        cv.rect(6, y + 3, 22, y + 3, BRASS[0])
+        cv.rect(106, y, 122, y + 3, BRASS[3])
+        cv.rect(106, y, 122, y, BRASS[4])
+        cv.rect(106, y + 3, 122, y + 3, BRASS[0])
 
-        for y in range(8, 20):
-            alpha = 1.0 - (y - 8) / 12.0
-            cv.set(x + (y % 3), y, mix(IRON[3], FIRE[4], alpha))
+    cylinder(22, 40, 106, 100, IRON[5], IRON[1])
+    cv.frame(22, 40, 106, 100, IRON[0])
+
+    for x in (40, 88):
+        cylinder(x, 40, x + 5, 100, BRASS[4], BRASS[0], vertical=False)
+        cv.frame(x, 40, x + 5, 100, BRASS[0])
+
+    for y in (46, 94):
+        for x in (28, 34, 94, 100):
+            cv.disc(x, y, 1.6, IRON[5])
+            cv.set(x - 1, y - 1, PAINT[5])
+
+    cv.rect(50, 66, 78, 96, IRON[0])
+    cv.frame(50, 66, 78, 96, BRASS[1])
+    cv.frame(51, 67, 77, 95, BRASS[3])
+    cv.rect(53, 69, 75, 93, c("#140b08"))
+
+    for y in range(69, 94):
+        for x in range(53, 76):
+            heat = 1.0 - abs(y - 87) / 18.0 - abs(x - 64) / 22.0 + 0.35
+            heat = max(0.0, min(1.0, heat))
+
+            if heat > 0.08:
+                cv.set(x, y, FIRE[min(len(FIRE) - 1, int(heat * (len(FIRE) - 1) + 0.5))])
+
+    for x in (58, 64, 70):
+        cv.rect(x, 69, x, 93, c("#24100a"))
+
+    cv.rect(53, 90, 75, 93, FIRE[1])
+    cv.rect(61, 74, 67, 76, BRASS[4])
+
+    cv.rect(56, 22, 72, 40, IRON[2])
+    cylinder(58, 26, 70, 40, IRON[5], IRON[1], vertical=False)
+    cv.disc(64, 24, 13.0, BRASS[1])
+    cv.disc(64, 24, 11.5, BRASS[3])
+    cv.ring(64, 24, 11.0, 12.0, BRASS[4])
+    cv.disc(64, 24, 9.5, c("#f3efe0"))
+    cv.ring(64, 24, 9.0, 9.8, IRON[1])
+
+    for i in range(11):
+        angle = math.radians(210 - i * 24)
+        x0 = 64 + math.cos(angle) * 7.0
+        y0 = 24 - math.sin(angle) * 7.0
+        x1 = 64 + math.cos(angle) * 9.0
+        y1 = 24 - math.sin(angle) * 9.0
+        steps = 6
+
+        for k in range(steps + 1):
+            cv.set(int(x0 + (x1 - x0) * k / steps), int(y0 + (y1 - y0) * k / steps), c("#c0281c") if i >= 9 else IRON[1])
+
+    needle = math.radians(60)
+
+    for k in range(0, 9):
+        cv.set(int(64 + math.cos(needle) * k), int(24 - math.sin(needle) * k), c("#c0281c"))
+
+    cv.disc(64, 24, 1.6, IRON[0])
+
+    cv.rect(30, 100, 44, 108, IRON[1])
+    cv.rect(84, 100, 98, 108, IRON[1])
+    cv.rect(30, 100, 44, 101, IRON[3])
+    cv.rect(84, 100, 98, 101, IRON[3])
 
     cv.save("../../../homeostatic_heating_icon.png")
 
