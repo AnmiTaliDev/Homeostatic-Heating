@@ -21,6 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+import dev.anmitali.homeostatic_heating.heating.HeatingConfig;
 import dev.anmitali.homeostatic_heating.heating.HeatingRegistry;
 import dev.anmitali.homeostatic_heating.menu.BoilerMenu;
 import dev.anmitali.homeostatic_heating.platform.Services;
@@ -34,7 +35,6 @@ public class BoilerBlockEntity extends BaseContainerBlockEntity implements World
     private int burnTime;
     private int burnTotal;
     private boolean demand;
-    private int load = 1;
     private int circuitWater;
     private int circuitCapacity;
     private int radiatorsLit;
@@ -82,13 +82,13 @@ public class BoilerBlockEntity extends BaseContainerBlockEntity implements World
         boolean changed = false;
 
         if (boiler.demand && boiler.burnTime > 0) {
-            boiler.burnTime = Math.max(0, boiler.burnTime - boiler.load);
+            boiler.burnTime--;
             changed = true;
         }
 
         if (boiler.demand && boiler.burnTime <= 0) {
             ItemStack fuel = boiler.items.get(0);
-            int duration = fuel.isEmpty() ? 0 : Services.PLATFORM.getBurnTime(fuel);
+            int duration = fuel.isEmpty() ? 0 : Services.PLATFORM.getBurnTime(fuel) * HeatingConfig.FUEL_EFFICIENCY;
 
             if (duration > 0) {
                 Item remainingItem = fuel.getItem().getCraftingRemainingItem();
@@ -126,9 +126,8 @@ public class BoilerBlockEntity extends BaseContainerBlockEntity implements World
         return burnTime > 0;
     }
 
-    public void applyCircuit(boolean demand, int load, int water, int capacity, int lit, int total, int status) {
+    public void applyCircuit(boolean demand, int water, int capacity, int lit, int total, int status) {
         this.demand = demand;
-        this.load = Math.max(1, load);
         this.circuitWater = water;
         this.circuitCapacity = capacity;
         this.radiatorsLit = lit;

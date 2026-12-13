@@ -208,7 +208,6 @@ public final class CircuitManager {
 
         int heatCapacity = burning * HeatingConfig.RADIATORS_PER_BOILER;
         int lit = hasWater ? Math.min(open.size(), heatCapacity) : 0;
-        int load = Math.max(1, lit / boilers.size() / 2);
 
         for (int i = 0; i < radiators.size(); i++) {
             RadiatorBlockEntity radiator = radiators.get(i);
@@ -220,7 +219,7 @@ public final class CircuitManager {
         int status = status(tanks.isEmpty(), hasWater, radiators.isEmpty(), open.isEmpty(), burning > 0, anyFuel);
 
         for (BoilerBlockEntity boiler : boilers) {
-            boiler.applyCircuit(demand, load, water, capacity, burning > 0 ? lit : 0, radiators.size(), status);
+            boiler.applyCircuit(demand, water, capacity, burning > 0 ? lit : 0, radiators.size(), status);
         }
 
         if (burning > 0 && hasWater) {

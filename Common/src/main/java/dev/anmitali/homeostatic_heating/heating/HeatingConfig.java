@@ -3,6 +3,7 @@ package dev.anmitali.homeostatic_heating.heating;
 public final class HeatingConfig {
 
     public static final int CYCLE_TICKS = 20;
+    public static final int FUEL_EFFICIENCY = 3;
     public static final int RADIATORS_PER_BOILER = 6;
     public static final int TANK_CAPACITY = 4000;
     public static final int BUCKET_AMOUNT = 1000;
