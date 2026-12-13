@@ -32,8 +32,8 @@ python3 tools/gen_data.py
 - A lit radiator and a burning boiler are registered as heat sources through Homeostatic block radiation data.
 - Pipes are not blocks. They are placed on the face of an existing block and do not occupy the block they are placed against. Neighbouring pipes, boilers, tanks and radiators connect automatically.
 - A pipe sleeve placed inside a wall block lets a pipe pass through the wall.
-- A screwdriver fastens or unfastens a pipe. An unfastened pipe is removed with a pickaxe. The block behind the pipe is not affected.
-- A thermostat controls radiators within 8 blocks. It uses its own room temperature estimate, based on the biome, time of day and nearby lit radiators.
+- Pipes are hidden until a screwdriver is held, then they are drawn as lines. A screwdriver fastens or unfastens a pipe. An unfastened pipe is removed with a pickaxe. The block behind the pipe is not affected.
+- A thermostat controls radiators within 8 blocks. It uses its own room temperature estimate, based on the biome, time of day and nearby lit radiators, and sets the share of open radiators in proportion to the missing heat.
 
 ## Acknowledgments
 
