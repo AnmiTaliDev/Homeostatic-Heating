@@ -2,6 +2,7 @@ package dev.anmitali.homeostatic_heating.event;
 
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RenderHighlightEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -14,7 +15,9 @@ import dev.anmitali.homeostatic_heating.client.BoilerScreen;
 import dev.anmitali.homeostatic_heating.client.ThermostatScreen;
 import dev.anmitali.homeostatic_heating.menu.ModMenus;
 import dev.anmitali.homeostatic_heating.client.PipeClient;
+import dev.anmitali.homeostatic_heating.block.ModBlockEntities;
 import dev.anmitali.homeostatic_heating.client.PipeRenderer;
+import dev.anmitali.homeostatic_heating.client.PortRenderer;
 
 public final class ForgeClientEvents {
 
@@ -54,6 +57,13 @@ public final class ForgeClientEvents {
     public static final class ModEvents {
 
         private ModEvents() {
+        }
+
+        @SubscribeEvent
+        public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+            event.registerBlockEntityRenderer(ModBlockEntities.BOILER.get(), PortRenderer::new);
+            event.registerBlockEntityRenderer(ModBlockEntities.EXPANSION_TANK.get(), PortRenderer::new);
+            event.registerBlockEntityRenderer(ModBlockEntities.RADIATOR.get(), PortRenderer::new);
         }
 
         @SubscribeEvent

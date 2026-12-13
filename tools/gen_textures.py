@@ -630,6 +630,26 @@ def icon():
     cv.save("../../../homeostatic_heating_icon.png")
 
 
+def pipe_port():
+    cv = Canvas()
+
+    cv.disc(8, 8, 7.6, BRASS[0])
+    cv.disc(8, 8, 7.0, BRASS[2])
+    cv.ring(8, 8, 5.2, 7.0, BRASS[3])
+    cv.ring(8, 8, 6.4, 7.0, BRASS[4])
+    cv.disc(8, 8, 5.2, COPPER[1])
+    cv.disc(8, 8, 4.6, COPPER[3])
+    cv.disc(7.6, 7.6, 3.0, COPPER[4])
+    cv.disc(8, 8, 3.0, COPPER[2])
+    cv.disc(8, 8, 2.0, IRON[0])
+
+    for i in range(8):
+        a = i * 3.14159 / 4.0
+        cv.set(int(8 + 6.0 * math.cos(a)), int(8 + 6.0 * math.sin(a)), IRON[1])
+
+    cv.save("block/pipe_port.png")
+
+
 def main():
     boiler_side()
     boiler_front(False)
@@ -645,6 +665,7 @@ def main():
     radiator(True)
     radiator_side()
     radiator_back()
+    pipe_port()
     thermostat("front")
     thermostat("side")
     item_pipe()
