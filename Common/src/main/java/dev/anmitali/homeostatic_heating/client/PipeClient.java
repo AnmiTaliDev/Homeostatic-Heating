@@ -20,7 +20,7 @@ public final class PipeClient {
 
     private static final long ATTACK_COOLDOWN = 4L;
 
-    private static long lastAttack = Long.MIN_VALUE;
+    private static long lastAttack = -ATTACK_COOLDOWN;
 
     private PipeClient() {
     }
