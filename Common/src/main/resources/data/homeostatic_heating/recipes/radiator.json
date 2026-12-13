@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PIP",
+    "III",
+    "III"
+  ],
+  "key": {
+    "P": {
+      "item": "homeostatic_heating:pipe"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "homeostatic_heating:radiator",
+    "count": 1
+  }
+}

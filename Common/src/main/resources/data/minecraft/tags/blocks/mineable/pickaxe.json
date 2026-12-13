@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "homeostatic_heating:boiler",
+    "homeostatic_heating:expansion_tank",
+    "homeostatic_heating:radiator",
+    "homeostatic_heating:thermostat"
+  ]
+}

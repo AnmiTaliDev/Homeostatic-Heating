@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "homeostatic_heating:block/expansion_tank_0"
+    },
+    "level=1": {
+      "model": "homeostatic_heating:block/expansion_tank_1"
+    },
+    "level=2": {
+      "model": "homeostatic_heating:block/expansion_tank_2"
+    },
+    "level=3": {
+      "model": "homeostatic_heating:block/expansion_tank_3"
+    },
+    "level=4": {
+      "model": "homeostatic_heating:block/expansion_tank_4"
+    }
+  }
+}

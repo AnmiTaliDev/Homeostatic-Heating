@@ -1,0 +1,4 @@
+{
+  "block": "homeostatic_heating:boiler",
+  "max_radiation": 4000.0
+}

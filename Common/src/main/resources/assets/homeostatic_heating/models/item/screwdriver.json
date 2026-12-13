@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "homeostatic_heating:item/screwdriver"
+  }
+}

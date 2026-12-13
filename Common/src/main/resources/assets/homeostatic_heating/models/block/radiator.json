@@ -1,0 +1,61 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "homeostatic_heating:block/radiator_back",
+    "front": "homeostatic_heating:block/radiator",
+    "side": "homeostatic_heating:block/radiator_side",
+    "back": "homeostatic_heating:block/radiator_back"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        2,
+        10
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front",
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#back"
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            4,
+            2,
+            10,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            6,
+            2,
+            12,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#back"
+        },
+        "down": {
+          "texture": "#back"
+        }
+      }
+    }
+  ]
+}
